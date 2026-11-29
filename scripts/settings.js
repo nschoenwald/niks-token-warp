@@ -4,7 +4,6 @@ export default class Settings {
 	// KEYS FOR WORLD CONFIG SETTINGS
 	static TOKEN_ANIMATION_SWITCH = 'defaultTokenAnimationSwitch';
 	static EXCLUDED_SCENES = 'excludedScenes';
-	static DEFAULT_TOKEN_ANIMATION_SPEED = 'defaultTokenAnimationSpeed';
 	static DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR = 'outOfBoundsCheck';
 	static TELEPORT_KEYBIND = 'teleportKey';
 	static BLINK_KEYBIND = 'blinkKey';
@@ -43,16 +42,6 @@ export default class Settings {
 				noanimations: 'NTW.noTA',
 				wallsblock: 'NTW.wallsBlockTA',
 			},
-		});
-
-		game.settings.register(id, Settings.DEFAULT_TOKEN_ANIMATION_SPEED, {
-			name: 'NTW.DefaultTokenAnimationSpeedName',
-			hint: 'NTW.DefaultTokenAnimationSpeedHint',
-			scope: 'world',
-			config: true,
-			default: 6,
-			type: Number,
-			range: { max: 30, min: 1, step: 1 },
 		});
 
 		game.settings.register(id, Settings.DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR, {
@@ -182,13 +171,6 @@ export default class Settings {
 			.map((s) => s.trim())
 			.filter(Boolean)
 			.some((s) => (s.startsWith('Scene.') ? s : `Scene.${s}`) === uuid);
-	}
-
-	get movementSpeed() {
-		return game.settings.get(
-			Constants.MODULE_ID,
-			Settings.DEFAULT_TOKEN_ANIMATION_SPEED,
-		);
 	}
 
 	get outOfBounds() {

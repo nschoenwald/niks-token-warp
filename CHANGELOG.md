@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.2.0] - 2026-11-29
+
+### Removed
+- **Actor window:** the Nik's Token Warp window in the actor sheet is gone, with its macro triggers, per-actor animation speeds and Follow the Leader.
+- **Token movement animation speed:** Nik's Token Warp no longer changes how fast tokens move. Foundry's default or Nik's Token Motion decides.
+- The HP Zero hooks and the module API.
+
+### Fixed
+- **Nik's Token Motion:** its movement styles work again while Nik's Token Warp is active.
+
 ## [14.1.0] - 2026-11-29
 
 ### Changed
