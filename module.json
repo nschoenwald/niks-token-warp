@@ -1,0 +1,54 @@
+{
+  "id": "niks-token-warp",
+  "title": "Nik's Token Warp",
+  "description": "<p>Keeps token movement from revealing your maps: no animation through walls or at all, GM teleport and blink keys, scene bounds, per-actor animation speeds, follow-the-leader group moves and macro triggers. Based on Token Warp by thatlonelybugbear.</p>",
+  "url": "https://github.com/nschoenwald/niks-token-warp",
+  "manifest": "https://github.com/nschoenwald/niks-token-warp/releases/latest/download/module.json",
+  "download": "https://github.com/nschoenwald/niks-token-warp/releases/latest/download/module.zip",
+  "bugs": "https://github.com/nschoenwald/niks-token-warp/issues",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "license": "LICENSE",
+  "version": "14.0.0",
+  "authors": [
+    {
+      "name": "nikolai.sw",
+      "flags": {}
+    },
+    {
+      "name": "thatlonelybugbear",
+      "url": "https://github.com/thatlonelybugbear",
+      "flags": {}
+    }
+  ],
+  "compatibility": {
+    "minimum": "14.370",
+    "verified": "14.370",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/setup.js"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    }
+  ],
+  "relationships": {
+    "conflicts": [
+      {
+        "id": "tokenwarp",
+        "type": "module",
+        "reason": "Nik's Token Warp is a fork of this module. Use only one of the two."
+      }
+    ]
+  },
+  "flags": {}
+}
