@@ -28,8 +28,8 @@ Deactivate Token Warp and activate Nik's Token Warp. When a GM logs in, the worl
 speeds and leader roles are copied over once. Each user's "Follow moving tokens" setting and changed keybindings are
 copied when they log in. Token Warp's data stays untouched, so you can switch back.
 
-The Teleport key is **G** now (Token Warp used Q, which Foundry V14 uses for "Descend"). A Teleport key you set to
-something other than Q yourself is kept.
+The keys have no default anymore: set the ones you want under **Configure Controls**. Keys you changed in Token Warp
+are copied, except a Teleport key on Q, which Foundry V14 uses for "Descend".
 
 ---
 
@@ -39,21 +39,21 @@ something other than Q yourself is kept.
 
 | Setting | What it does |
 |---|---|
-| **Movement animation behaviour** | **Default**: Foundry's animations. **Walls block**: when the GM moves a token across a wall with core "Unconstrained Movement" on, that move isn't animated, so it doesn't show what's behind the wall. **No movement animations**: tokens always appear at their destination instantly. |
+| **Movement animation behaviour** | **Default**: Foundry's animations. **Walls block**: when the GM moves a token across a wall with core "Unconstrained Movement" on, the token warps to its destination without animation, so it doesn't show what's behind the wall. Regions it warps through don't trigger; the region it lands in does, and the distance still counts. **No movement animations**: tokens always appear at their destination instantly. |
 | **Token movement animation speed** | Grid spaces per second (Foundry's default is 6). |
 | **Keep tokens inside the scene** | A move that would leave the scene area stops at its edge. |
 | **Excluded Scenes** | Scene UUIDs or IDs separated by `;`. On these scenes, movement stays exactly as Foundry does it: none of the settings above apply. The GM's Teleport and Blink keys still work. |
 
 ### Keys
 
-Change them under **Configure Controls**.
+None of them has a key by default: assign the ones you want under **Configure Controls**.
 
-| Key | Default | Who | What it does |
-|---|---|---|---|
-| **Teleport** | G | GM | Hold while dropping a dragged token: it appears at the destination instantly and ignores the regions it passes and lands in. |
-| **Blink** | B | GM | Like Teleport, but the distance is measured and the region it lands in is triggered. |
-| **Don't rotate the token** | N | Everyone | Hold while moving a token to keep its rotation. |
-| **Toggle following moving tokens** | Shift + P | Everyone | Turns **Follow moving tokens** on or off. |
+| Key | Who | What it does |
+|---|---|---|
+| **Teleport** | GM | Hold while dropping a dragged token: it appears at the destination instantly and ignores the regions it passes and lands in. |
+| **Blink** | GM | Like Teleport, but the distance is measured and the region it lands in is triggered. |
+| **Don't rotate the token** | Everyone | Hold while moving a token to keep its rotation. |
+| **Toggle following moving tokens** | Everyone | Turns **Follow moving tokens** on or off. |
 
 ### Follow moving tokens (client setting)
 
@@ -116,8 +116,9 @@ returns `false` stops the actor update.
 - **Continuous keyboard movement is removed.** It took over the movement keys and broke keyboard shortcuts like Cmd/Ctrl+A
   (select all), Shift + movement key (rotate), the pause for players, and elevation changes while measuring or
   dragging.
-- **Teleport** defaults to G instead of Q, which Foundry V14 uses for "Descend" (holding Q while dropping a token also
-  lowered its elevation).
+- **Walls block** warps the token (a Blink move), so regions it passes through no longer trigger.
+- **No default keys.** Teleport's Q is also Foundry V14's "Descend" key (holding it while dropping a token lowered
+  the token), and B and N clashed with other modules. Set the keys you want yourself.
 - **"Before" triggers** can now change and stop the change; before, the macro always ran too late.
 - **Missing trigger macros** show one warning instead of an error on every event, and only macros can be dropped on a
   trigger field.

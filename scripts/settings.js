@@ -15,9 +15,6 @@ export default class Settings {
 	static LEGACY_MIGRATED = 'legacyMigrated';
 	static LEGACY_CLIENT_MIGRATED = 'legacyClientMigrated';
 
-	/** Default Teleport key. Core V14 binds Q to "Descend", which the original module used. */
-	static DEFAULT_TELEPORT_KEY = 'KeyG';
-
 	registerSettings() {
 		this._registerWorldSettings();
 		this._registerKeybindings();
@@ -107,29 +104,30 @@ export default class Settings {
 		});
 	}
 
+	/** No keybinding has a default key: GMs and players bind the ones they want under Configure Controls. */
 	_registerKeybindings() {
 		const id = Constants.MODULE_ID;
 		game.keybindings.register(id, Settings.TELEPORT_KEYBIND, {
 			name: 'NTW.TeleportKeybindName',
 			hint: 'NTW.TeleportKeybindHint',
-			editable: [{ key: Settings.DEFAULT_TELEPORT_KEY }],
+			editable: [],
 			restricted: true,
 		});
 		game.keybindings.register(id, Settings.BLINK_KEYBIND, {
 			name: 'NTW.BlinkKeybindName',
 			hint: 'NTW.BlinkKeybindHint',
-			editable: [{ key: 'KeyB' }],
+			editable: [],
 			restricted: true,
 		});
 		game.keybindings.register(id, Settings.DISABLE_ROTATION_KEYBIND, {
 			name: 'NTW.DisableRotationKeybindName',
 			hint: 'NTW.DisableRotationKeybindHint',
-			editable: [{ key: 'KeyN' }],
+			editable: [],
 			restricted: false,
 		});
 		game.keybindings.register(id, Settings.CENTER_VIEWPORT_ON_MOVEMENT_KEYBIND, {
 			name: 'NTW.CenterViewportOnMovementKeybindName',
-			editable: [{ key: 'KeyP', modifiers: ['Shift'] }],
+			editable: [],
 			onDown: () => {
 				game.settings.set(
 					id,

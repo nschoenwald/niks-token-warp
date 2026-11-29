@@ -3,7 +3,7 @@
 		"ExcludedScenesName": "Ausgenommene Szenen",
 		"ExcludedScenesHint": "Szenen-UUIDs oder -IDs, getrennt durch Semikolons (;). Auf diesen Szenen bleibt die Bewegung genau so, wie Foundry sie macht: keine Änderung der Animation, keine Wandprüfung, keine Szenengrenzen und keine Animationsgeschwindigkeit. Die Teleport- und Blink-Tasten des SL funktionieren weiterhin.",
 		"TokenAnimationSwitchName": "Verhalten der Bewegungsanimation",
-		"TokenAnimationSwitchHint": "Standard: Foundrys Bewegungsanimationen. Wände blockieren: Bewegt der SL einen Token mit eingeschalteter „Unbeschränkter Bewegung“ durch eine Wand, wird diese Bewegung nicht animiert und verrät nicht, was hinter der Wand liegt (ohne Wirkung, solange die unbeschränkte Bewegung aus ist). Keine Bewegungsanimationen: Tokens erscheinen immer sofort am Ziel.",
+		"TokenAnimationSwitchHint": "Standard: Foundrys Bewegungsanimationen. Wände blockieren: Bewegt der SL einen Token mit eingeschalteter „Unbeschränkter Bewegung“ durch eine Wand, springt der Token ohne Animation ans Ziel und verrät nicht, was hinter der Wand liegt. Regionen, die er dabei überspringt, werden nicht ausgelöst, die Zielregion schon (ohne Wirkung, solange die unbeschränkte Bewegung aus ist). Keine Bewegungsanimationen: Tokens erscheinen immer sofort am Ziel.",
 		"defaultTA": "Standard",
 		"noTA": "Keine Bewegungsanimationen",
 		"wallsBlockTA": "Wände blockieren",

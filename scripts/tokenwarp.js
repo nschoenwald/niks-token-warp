@@ -18,7 +18,6 @@ export {
 
 const settings = new Settings();
 const name = Constants.MODULE_NAME;
-const WALLBLOCK_NO_ANIMATION_ONCE = new WeakMap();
 const MOVEMENT_ANIMATION_FLAG_MIGRATIONS = new WeakSet();
 const LEGACY_HOOK_ARG_WARNINGS = new Set();
 const ID = Constants.MODULE_ID;
@@ -70,14 +69,6 @@ const TRIGGER_PRESETS = Object.freeze([
 
 /*  Functions */
 export function _preUpdateToken(tdoc, changes, options, userId) {
-	if (WALLBLOCK_NO_ANIMATION_ONCE.get(tdoc) === true) {
-		// Clear only the one-shot no-animation carry-over from a prior walls-blocked segment.
-		if (options?.animate === false) delete options.animate;
-		if (options?.action === 'displace') delete options.action;
-		if (options?.tokenwarped === true) delete options.tokenwarped;
-	}
-	WALLBLOCK_NO_ANIMATION_ONCE.delete(tdoc);
-
 	// Only called from preMoveToken, whose movement always has an origin and a destination.
 	const isMovementPayload = !!(changes?.destination && changes?.origin);
 	const destination = isMovementPayload
@@ -182,9 +173,25 @@ export function _preUpdateToken(tdoc, changes, options, userId) {
 						origin,
 						waypoints: currentSegmentWaypoints,
 					});
+					// Warp: move again as one Blink to the final destination. A teleport waypoint skips the regions
+					// between start and destination (Region#segmentizeMovementPath), so regions behind the wall don't
+					// fire; the destination region still does, and the distance is still measured.
 					if (crossesWall) {
+						const clamped =
+							isMoveOutOfBounds === 'outwards'
+								? clampDestinationToSceneRect({ tdoc, destination })
+								: null;
+						if (
+							reissueTeleportMovement({
+								tdoc,
+								movement: changes,
+								options,
+								action: 'blink',
+								destination: clamped,
+							})
+						)
+							return false;
 						options.animate = false;
-						WALLBLOCK_NO_ANIMATION_ONCE.set(tdoc, true);
 					}
 				}
 			}
@@ -688,13 +695,27 @@ function getCurrentSegmentWaypoints({ changes, fallbackDestination }) {
 	return [];
 }
 
-function reissueTeleportMovement({ tdoc, movement, options, action }) {
+/**
+ * Replace a movement with a single teleport waypoint (`displace` or `blink`) to its final destination.
+ * @param {object} [args.destination]  x and y to use instead of the planned final destination (scene bounds).
+ */
+function reissueTeleportMovement({
+	tdoc,
+	movement,
+	options,
+	action,
+	destination: destinationOverride,
+}) {
 	const destination =
 		options?.movement?.[tdoc?.id]?.waypoints?.at(-1) ??
 		movement?.destination;
 	if (!destination || !tdoc?.id) return false;
 
 	const waypoint = foundry.utils.duplicate(destination);
+	if (destinationOverride) {
+		waypoint.x = destinationOverride.x;
+		waypoint.y = destinationOverride.y;
+	}
 	waypoint.action = action;
 	waypoint.snapped = false;
 	waypoint.explicit = true;

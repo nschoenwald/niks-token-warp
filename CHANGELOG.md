@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.1.0] - 2026-11-29
+
+### Changed
+- **Keys:** Teleport, Blink, Don't rotate the token and Toggle following moving tokens no longer have default keys. Set the ones you want under Configure Controls. Keys you already changed stay as they are.
+- **Walls block:** a token the GM moves through a wall now warps straight to its destination. Regions on the way, including those behind the wall, no longer trigger; the region it lands in still does, and the distance still counts.
+
 ## [14.0.0] - 2026-11-29
 
 First release of Nik's Token Warp, a fork of Token Warp 14.365.4.1 by thatlonelybugbear.

@@ -3,7 +3,7 @@
 		"ExcludedScenesName": "Excluded Scenes",
 		"ExcludedScenesHint": "Scene UUIDs or IDs separated by semicolons (;). On these scenes, movement stays exactly as Foundry does it: no animation changes, wall checks, scene bounds or animation speed. The GM's Teleport and Blink keys still work.",
 		"TokenAnimationSwitchName": "Movement animation behaviour",
-		"TokenAnimationSwitchHint": "Default: Foundry's token movement animations. Walls block: when the GM moves a token across a wall with core \"Unconstrained Movement\" on, that move isn't animated, so it doesn't reveal what's behind the wall (no effect while Unconstrained Movement is off). No movement animations: tokens always appear at their destination instantly.",
+		"TokenAnimationSwitchHint": "Default: Foundry's token movement animations. Walls block: when the GM moves a token across a wall with core \"Unconstrained Movement\" on, the token warps to its destination without animation, so it doesn't reveal what's behind the wall. Regions it warps through don't trigger; the one it lands in does (no effect while Unconstrained Movement is off). No movement animations: tokens always appear at their destination instantly.",
 		"defaultTA": "Default",
 		"noTA": "No movement animations",
 		"wallsBlockTA": "Walls block",
