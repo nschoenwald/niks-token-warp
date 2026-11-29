@@ -38,11 +38,11 @@ copied.
 
 ### Movement animation (world settings)
 
-| Setting | What it does |
-|---|---|
-| **Movement animation behaviour** | **Default**: Foundry's animations. **Walls block**: when the GM moves a token across a wall with core "Unconstrained Movement" on, the token warps to its destination without animation, so it doesn't show what's behind the wall. Regions it warps through don't trigger; the region it lands in does, and the distance still counts. **No movement animations**: tokens always appear at their destination instantly. |
-| **Keep tokens inside the scene** | A move that would leave the scene area stops at its edge. |
-| **Excluded Scenes** | Scene UUIDs or IDs separated by `;`. On these scenes, movement stays exactly as Foundry does it: none of the settings above apply. The GM's Teleport and Blink keys still work. |
+| Setting | Default | What it does |
+|---|---|---|
+| **Movement animation behaviour** | Walls block | **Default**: Foundry's animations. **Walls block**: when the GM moves a token across a wall with core "Unconstrained Movement" on, the token warps to its destination without animation, so it doesn't show what's behind the wall. Regions it warps through don't trigger; the region it lands in does, and the distance still counts. **No movement animations**: tokens always appear at their destination instantly. |
+| **Keep tokens inside the scene** | On | A move that would leave the scene area stops at its edge. |
+| **Excluded Scenes** | None | Scene UUIDs or IDs separated by `;`. On these scenes, movement stays exactly as Foundry does it: none of the settings above apply. The GM's Teleport and Blink keys still work. |
 
 ### Keys
 

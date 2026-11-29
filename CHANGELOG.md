@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.3.0] - 2026-11-29
+
+### Changed
+- **New defaults:** Movement animation behaviour is now **Walls block**, so a token the GM moves through a wall warps there without animation, and **Keep tokens inside the scene** is on. Worlds where these were already set keep their choice.
+
 ## [14.2.0] - 2026-11-29
 
 ### Removed

@@ -35,7 +35,7 @@ export default class Settings {
 			hint: 'NTW.TokenAnimationSwitchHint',
 			scope: 'world',
 			config: true,
-			default: 'default',
+			default: 'wallsblock',
 			type: String,
 			choices: {
 				default: 'NTW.defaultTA',
@@ -49,7 +49,7 @@ export default class Settings {
 			hint: 'NTW.DefaultOutOfBoundsBehaviourHint',
 			scope: 'world',
 			config: true,
-			default: false,
+			default: true,
 			type: Boolean,
 		});
 
