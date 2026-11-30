@@ -9,7 +9,7 @@
   "readme": "README.md",
   "changelog": "CHANGELOG.md",
   "license": "LICENSE",
-  "version": "14.3.0",
+  "version": "14.3.1",
   "authors": [
     {
       "name": "nikolai.sw",
@@ -23,7 +23,7 @@
   ],
   "compatibility": {
     "minimum": "14.370",
-    "verified": "14.370",
+    "verified": "14.371",
     "maximum": "14"
   },
   "esmodules": [
