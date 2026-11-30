@@ -1,6 +1,8 @@
 # Nik's Token Warp
 
 ![Foundry v14](https://img.shields.io/badge/Foundry-v14-orange)
+[![Latest Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-token-warp/latest/module.zip?label=latest%20downloads)](https://github.com/nschoenwald/niks-token-warp/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-token-warp/module.zip?label=total%20downloads)](https://github.com/nschoenwald/niks-token-warp/releases)
 
 **Nik's Token Warp** keeps token movement from giving your map away. When the GM drags a token through a wall, it
 warps to its destination without animation, so players don't see what's behind the wall. The GM can also turn movement
