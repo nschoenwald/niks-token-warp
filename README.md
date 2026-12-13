@@ -24,6 +24,16 @@ its movement features and with bug fixes. See [What's different from Token Warp]
 
 ---
 
+## Installation
+
+This module isn't in Foundry's package browser. To install it, open **Add-on Modules** on Foundry's setup screen, click **Install Module**, paste this URL into **Manifest URL** and click **Install**:
+
+```
+https://github.com/nschoenwald/niks-token-warp/releases/latest/download/module.json
+```
+
+---
+
 ## Switching from Token Warp
 
 Deactivate Token Warp and activate Nik's Token Warp. When a GM logs in, the world settings (movement animation
