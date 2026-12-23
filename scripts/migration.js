@@ -1,26 +1,24 @@
-import Settings from './settings.js';
-import Constants, { loc } from './constants.js';
-
-const ID = Constants.MODULE_ID;
-const LEGACY = Constants.LEGACY_ID;
+import { LEGACY_ID as LEGACY, MODULE_ID as ID, MODULE_NAME, loc } from './constants.js';
+import { EXCLUDED_FLAG } from './scenes.js';
+import { KEYS, SETTINGS, getSetting, setSetting } from './settings.js';
 
 /** World settings copied from Token Warp, under the same names. */
 const WORLD_SETTING_KEYS = [
-	Settings.EXCLUDED_SCENES,
-	Settings.TOKEN_ANIMATION_SWITCH,
-	Settings.DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR,
+	SETTINGS.EXCLUDED_SCENES,
+	SETTINGS.ANIMATION,
+	SETTINGS.KEEP_INSIDE,
 ];
 
 /** Client settings copied from Token Warp. Continuous keyboard movement was removed in this fork. */
-const CLIENT_SETTING_KEYS = [Settings.CENTER_VIEWPORT_ON_MOVEMENT];
+const CLIENT_SETTING_KEYS = [SETTINGS.FOLLOW];
 
 /** Keybindings copied from Token Warp when the user changed them there. */
-const KEYBINDING_KEYS = [
-	Settings.TELEPORT_KEYBIND,
-	Settings.BLINK_KEYBIND,
-	Settings.DISABLE_ROTATION_KEYBIND,
-	Settings.CENTER_VIEWPORT_ON_MOVEMENT_KEYBIND,
-];
+const KEYBINDING_KEYS = Object.values(KEYS);
+
+export async function migrate() {
+	await migrateFromLegacy();
+	if (game.user.isActiveGM) await migrateExcludedScenes();
+}
 
 /**
  * Copy Token Warp's settings once, so a world that switches to this fork keeps them. Token Warp's own data is left
@@ -28,16 +26,16 @@ const KEYBINDING_KEYS = [
  * keybindings by every client. Actor and token flags aren't copied: the actor window (triggers, animation speeds,
  * leader roles) was removed in 14.2.0.
  */
-export async function migrateFromLegacy() {
+async function migrateFromLegacy() {
 	await migrateClient();
 	if (!game.user.isActiveGM) return;
-	if (game.settings.get(ID, Settings.LEGACY_MIGRATED)) return;
+	if (getSetting(SETTINGS.LEGACY_MIGRATED)) return;
 	try {
 		const settings = await migrateWorldSettings();
 		if (settings) ui.notifications.info(loc('Migrated', { settings }));
-		await game.settings.set(ID, Settings.LEGACY_MIGRATED, true);
+		await setSetting(SETTINGS.LEGACY_MIGRATED, true);
 	} catch (err) {
-		console.warn(`${Constants.MODULE_NAME} | Migration from Token Warp failed.`, err);
+		console.warn(`${MODULE_NAME} | Migration from Token Warp failed.`, err);
 	}
 }
 
@@ -49,23 +47,23 @@ async function migrateWorldSettings() {
 		const legacy = find(`${LEGACY}.${key}`);
 		if (!legacy || find(`${ID}.${key}`)) continue;
 		try {
-			await game.settings.set(ID, key, legacy.value);
+			await setSetting(key, legacy.value);
 			count++;
 		} catch (err) {
-			console.warn(`${Constants.MODULE_NAME} | Could not copy the setting "${key}".`, err);
+			console.warn(`${MODULE_NAME} | Could not copy the setting "${key}".`, err);
 		}
 	}
 	return count;
 }
 
 async function migrateClient() {
-	if (game.settings.get(ID, Settings.LEGACY_CLIENT_MIGRATED)) return;
+	if (getSetting(SETTINGS.LEGACY_CLIENT_MIGRATED)) return;
 	try {
 		const storage = game.settings.storage.get('client');
 		for (const key of CLIENT_SETTING_KEYS) {
 			const legacy = storage.getItem(`${LEGACY}.${key}`);
 			if (legacy === null || storage.getItem(`${ID}.${key}`) !== null) continue;
-			await game.settings.set(ID, key, JSON.parse(legacy));
+			await setSetting(key, JSON.parse(legacy));
 		}
 
 		const stored = game.settings.get('core', 'keybindings') ?? {};
@@ -76,7 +74,7 @@ async function migrateClient() {
 			const bindings = legacy.filter(
 				(b) =>
 					!(
-						action === Settings.TELEPORT_KEYBIND &&
+						action === KEYS.TELEPORT &&
 						b.key === 'KeyQ' &&
 						!b.modifiers?.length
 					),
@@ -85,7 +83,28 @@ async function migrateClient() {
 			await game.keybindings.set(ID, action, bindings);
 		}
 	} catch (err) {
-		console.warn(`${Constants.MODULE_NAME} | Could not copy Token Warp's client settings.`, err);
+		console.warn(`${MODULE_NAME} | Could not copy Token Warp's client settings.`, err);
 	}
-	await game.settings.set(ID, Settings.LEGACY_CLIENT_MIGRATED, true);
+	await setSetting(SETTINGS.LEGACY_CLIENT_MIGRATED, true);
+}
+
+/**
+ * Excluded scenes were a setting with scene ids or UUIDs separated by semicolons until 14.3.1. Set the scene flag on
+ * them and empty the setting. If it fails, the setting stays and the next login tries again.
+ */
+async function migrateExcludedScenes() {
+	const ids = getSetting(SETTINGS.EXCLUDED_SCENES)
+		.split(';')
+		.map((entry) => entry.trim().replace(/^Scene\./, ''))
+		.filter(Boolean);
+	if (!ids.length) return;
+	try {
+		const updates = [...new Set(ids)]
+			.filter((id) => game.scenes.has(id))
+			.map((id) => ({ _id: id, [`flags.${ID}.${EXCLUDED_FLAG}`]: true }));
+		if (updates.length) await Scene.updateDocuments(updates);
+		await setSetting(SETTINGS.EXCLUDED_SCENES, '');
+	} catch (err) {
+		console.warn(`${MODULE_NAME} | Could not mark the excluded scenes.`, err);
+	}
 }

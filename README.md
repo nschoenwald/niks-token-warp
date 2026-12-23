@@ -15,7 +15,7 @@ its movement features and with bug fixes. See [What's different from Token Warp]
 
 ## Compatibility
 
-- **Foundry VTT**: V14 (14.370 or newer)
+- **Foundry VTT**: V14 (14.371 or newer)
 - **System**: any.
 - **Languages**: English and German.
 - **Token Warp**: don't run both. Nik's Token Warp turns itself off while Token Warp is active.
@@ -52,9 +52,13 @@ copied.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Movement animation behaviour** | Walls block | **Default**: Foundry's animations. **Walls block**: when the GM moves a token across a wall with core "Unconstrained Movement" on, the token warps to its destination without animation, so it doesn't show what's behind the wall. Regions it warps through don't trigger; the region it lands in does, and the distance still counts. **No movement animations**: tokens always appear at their destination instantly. |
-| **Keep tokens inside the scene** | On | A move that would leave the scene area stops at its edge. |
-| **Excluded Scenes** | None | Scene UUIDs or IDs separated by `;`. On these scenes, movement stays exactly as Foundry does it: none of the settings above apply. The GM's Teleport and Blink keys still work. |
+| **Movement animation behaviour** | Walls block | **Default**: Foundry's animations. **Walls block**: when the GM moves a token through a wall or floor, for example with core "Unconstrained Movement" on, the token warps to its destination without animation, so it doesn't show what's behind it. Elevation, levels and wall heights count: flying over a low wall stays animated. Regions it warps through don't trigger; the region it lands in does, and the distance still counts. **No movement animations**: tokens always appear at their destination instantly. |
+| **Keep tokens inside the scene** | On | A move that would leave the scene area stops at its edge. Tokens that are already outside can move freely until they come in, and the Teleport and Blink keys can still place tokens outside. |
+
+### Leave a scene alone
+
+Tick **Leave token movement alone** in a scene's settings (**Misc** tab), and movement on that scene stays exactly as
+Foundry does it: none of the settings above apply. The GM's Teleport and Blink keys still work.
 
 ### Keys
 
@@ -84,5 +88,6 @@ The view stays centered on a token you move while it moves. When you move severa
 - **No default keys.** Teleport's Q is also Foundry V14's "Descend" key (holding it while dropping a token lowered
   the token), and B and N clashed with other modules. Set the keys you want yourself.
 - **Follow moving tokens** follows one token instead of several fighting over the view.
-- **Excluded scenes:** the setting text says what's excluded.
+- **Excluded scenes** are a checkbox in the scene settings instead of a list of ids.
+- **Keep tokens inside the scene** keeps the route of the move and works for every token of a group.
 - Fully translated (English and German).

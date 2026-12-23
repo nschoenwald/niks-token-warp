@@ -1,24 +1,31 @@
-import Settings from './settings.js';
-import Constants, { loc } from './constants.js';
-import { migrateFromLegacy } from './migration.js';
-import * as tokenwarp from './tokenwarp.js';
+import { LEGACY_ID, loc } from './constants.js';
+import { followMovedToken } from './follow.js';
+import { migrate } from './migration.js';
+import { keepRotation, wrapTokenUpdates } from './movement.js';
+import { addSceneCheckbox } from './scenes.js';
+import { registerKeybindings, registerSettings } from './settings.js';
 
-const settings = new Settings();
+/** Both modules would handle the same movements. */
+const isLegacyActive = () => !!game.modules.get(LEGACY_ID)?.active;
 
 Hooks.once('init', () => {
-	settings.registerSettings();
+	registerSettings();
+	registerKeybindings();
+});
+
+// Systems and modules have set their token document class by now.
+Hooks.once('setup', () => {
+	if (isLegacyActive()) return;
+	wrapTokenUpdates();
+	Hooks.on('preMoveToken', keepRotation);
+	Hooks.on('moveToken', followMovedToken);
+	Hooks.on('renderSceneConfig', addSceneCheckbox);
 });
 
 Hooks.once('ready', async () => {
-	// Both modules would handle the same movements.
-	if (game.modules.get(Constants.LEGACY_ID)?.active) {
-		if (game.user.isGM)
-			ui.notifications.warn(loc('LegacyActive'), { permanent: true });
+	if (isLegacyActive()) {
+		if (game.user.isGM) ui.notifications.warn(loc('LegacyActive'), { permanent: true });
 		return;
 	}
-
-	Hooks.on('preMoveToken', tokenwarp._preMoveToken);
-	Hooks.on('moveToken', tokenwarp._followMovedToken);
-
-	await migrateFromLegacy();
+	await migrate();
 });

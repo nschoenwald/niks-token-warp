@@ -1,186 +1,145 @@
-import Constants, { loc } from './constants.js';
+import { MODULE_ID, loc } from './constants.js';
 
-export default class Settings {
-	// KEYS FOR WORLD CONFIG SETTINGS
-	static TOKEN_ANIMATION_SWITCH = 'defaultTokenAnimationSwitch';
-	static EXCLUDED_SCENES = 'excludedScenes';
-	static DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR = 'outOfBoundsCheck';
-	static TELEPORT_KEYBIND = 'teleportKey';
-	static BLINK_KEYBIND = 'blinkKey';
-	static DISABLE_ROTATION_KEYBIND = 'disableRotationKey';
-	static CENTER_VIEWPORT_ON_MOVEMENT = 'centerViewportOnMovement';
-	static CENTER_VIEWPORT_ON_MOVEMENT_KEYBIND = 'centerViewportOnMovementKeybind';
-	static DEBUG = 'debug';
-	static LEGACY_MIGRATED = 'legacyMigrated';
-	static LEGACY_CLIENT_MIGRATED = 'legacyClientMigrated';
+/** Setting keys. The first four keep the names of the original Token Warp, so they can be copied over. */
+export const SETTINGS = {
+	ANIMATION: 'defaultTokenAnimationSwitch',
+	KEEP_INSIDE: 'outOfBoundsCheck',
+	FOLLOW: 'centerViewportOnMovement',
+	/** Replaced by the scene flag (scenes.js). Only read by the migration, which empties it. */
+	EXCLUDED_SCENES: 'excludedScenes',
+	LEGACY_MIGRATED: 'legacyMigrated',
+	LEGACY_CLIENT_MIGRATED: 'legacyClientMigrated',
+};
 
-	registerSettings() {
-		this._registerWorldSettings();
-		this._registerKeybindings();
-	}
+/** Values of the animation setting. */
+export const ANIMATION = {
+	DEFAULT: 'default',
+	NONE: 'noanimations',
+	WALLS_BLOCK: 'wallsblock',
+};
 
-	_registerWorldSettings() {
-		const id = Constants.MODULE_ID;
-		game.settings.register(id, Settings.EXCLUDED_SCENES, {
-			name: 'NTW.ExcludedScenesName',
-			hint: 'NTW.ExcludedScenesHint',
-			scope: 'world',
-			config: true,
-			type: String,
-			default: '',
-		});
+/** Keybinding actions, also named as in the original. */
+export const KEYS = {
+	TELEPORT: 'teleportKey',
+	BLINK: 'blinkKey',
+	NO_ROTATION: 'disableRotationKey',
+	TOGGLE_FOLLOW: 'centerViewportOnMovementKeybind',
+};
 
-		game.settings.register(id, Settings.TOKEN_ANIMATION_SWITCH, {
-			name: 'NTW.TokenAnimationSwitchName',
-			hint: 'NTW.TokenAnimationSwitchHint',
-			scope: 'world',
-			config: true,
-			default: 'wallsblock',
-			type: String,
-			choices: {
-				default: 'NTW.defaultTA',
-				noanimations: 'NTW.noTA',
-				wallsblock: 'NTW.wallsBlockTA',
-			},
-		});
+export const getSetting = (key) => game.settings.get(MODULE_ID, key);
+export const setSetting = (key, value) => game.settings.set(MODULE_ID, key, value);
 
-		game.settings.register(id, Settings.DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR, {
-			name: 'NTW.DefaultOutOfBoundsBehaviourName',
-			hint: 'NTW.DefaultOutOfBoundsBehaviourHint',
-			scope: 'world',
-			config: true,
-			default: true,
-			type: Boolean,
-		});
+export function registerSettings() {
+	game.settings.register(MODULE_ID, SETTINGS.ANIMATION, {
+		name: 'NTW.TokenAnimationSwitchName',
+		hint: 'NTW.TokenAnimationSwitchHint',
+		scope: 'world',
+		config: true,
+		default: ANIMATION.WALLS_BLOCK,
+		type: String,
+		choices: {
+			[ANIMATION.DEFAULT]: 'NTW.defaultTA',
+			[ANIMATION.NONE]: 'NTW.noTA',
+			[ANIMATION.WALLS_BLOCK]: 'NTW.wallsBlockTA',
+		},
+	});
 
-		game.settings.register(id, Settings.DEBUG, {
-			name: 'NTW.Debug',
-			scope: 'world',
-			config: false,
-			default: false,
-			type: Boolean,
-		});
+	game.settings.register(MODULE_ID, SETTINGS.KEEP_INSIDE, {
+		name: 'NTW.DefaultOutOfBoundsBehaviourName',
+		hint: 'NTW.DefaultOutOfBoundsBehaviourHint',
+		scope: 'world',
+		config: true,
+		default: true,
+		type: Boolean,
+	});
 
-		game.settings.register(id, Settings.LEGACY_MIGRATED, {
-			scope: 'world',
-			config: false,
-			default: false,
-			type: Boolean,
-		});
+	game.settings.register(MODULE_ID, SETTINGS.FOLLOW, {
+		name: 'NTW.CenterViewportOnMovementName',
+		hint: 'NTW.CenterViewportOnMovementHint',
+		scope: 'client',
+		config: true,
+		default: false,
+		type: Boolean,
+		onChange: (enabled) =>
+			ui.notifications.info(
+				loc(enabled ? 'CenterViewportOnMovementEnabled' : 'CenterViewportOnMovementDisabled'),
+			),
+	});
 
-		game.settings.register(id, Settings.LEGACY_CLIENT_MIGRATED, {
-			scope: 'client',
-			config: false,
-			default: false,
-			type: Boolean,
-		});
+	game.settings.register(MODULE_ID, SETTINGS.EXCLUDED_SCENES, {
+		scope: 'world',
+		config: false,
+		default: '',
+		type: String,
+	});
 
-		game.settings.register(id, Settings.CENTER_VIEWPORT_ON_MOVEMENT, {
-			name: 'NTW.CenterViewportOnMovementName',
-			hint: 'NTW.CenterViewportOnMovementHint',
-			scope: 'client',
-			config: true,
-			default: false,
-			type: Boolean,
-			onChange: (enabled) =>
-				ui.notifications.info(
-					loc(
-						enabled
-							? 'CenterViewportOnMovementEnabled'
-							: 'CenterViewportOnMovementDisabled',
-					),
-				),
-		});
-	}
+	game.settings.register(MODULE_ID, SETTINGS.LEGACY_MIGRATED, {
+		scope: 'world',
+		config: false,
+		default: false,
+		type: Boolean,
+	});
 
-	/** No keybinding has a default key: GMs and players bind the ones they want under Configure Controls. */
-	_registerKeybindings() {
-		const id = Constants.MODULE_ID;
-		game.keybindings.register(id, Settings.TELEPORT_KEYBIND, {
-			name: 'NTW.TeleportKeybindName',
-			hint: 'NTW.TeleportKeybindHint',
-			editable: [],
-			restricted: true,
-		});
-		game.keybindings.register(id, Settings.BLINK_KEYBIND, {
-			name: 'NTW.BlinkKeybindName',
-			hint: 'NTW.BlinkKeybindHint',
-			editable: [],
-			restricted: true,
-		});
-		game.keybindings.register(id, Settings.DISABLE_ROTATION_KEYBIND, {
-			name: 'NTW.DisableRotationKeybindName',
-			hint: 'NTW.DisableRotationKeybindHint',
-			editable: [],
-			restricted: false,
-		});
-		game.keybindings.register(id, Settings.CENTER_VIEWPORT_ON_MOVEMENT_KEYBIND, {
-			name: 'NTW.CenterViewportOnMovementKeybindName',
-			editable: [],
-			onDown: () => {
-				game.settings.set(
-					id,
-					Settings.CENTER_VIEWPORT_ON_MOVEMENT,
-					!this.centerViewportOnMovement,
-				);
-				return true;
-			},
-		});
-	}
+	game.settings.register(MODULE_ID, SETTINGS.LEGACY_CLIENT_MIGRATED, {
+		scope: 'client',
+		config: false,
+		default: false,
+		type: Boolean,
+	});
+}
 
-	get teleportKey() {
-		return game.keybindings.get(Constants.MODULE_ID, Settings.TELEPORT_KEYBIND)[0]
-			?.key;
-	}
+/** No keybinding has a default key: GMs and players bind the ones they want under Configure Controls. */
+export function registerKeybindings() {
+	game.keybindings.register(MODULE_ID, KEYS.TELEPORT, {
+		name: 'NTW.TeleportKeybindName',
+		hint: 'NTW.TeleportKeybindHint',
+		editable: [],
+		restricted: true,
+	});
+	game.keybindings.register(MODULE_ID, KEYS.BLINK, {
+		name: 'NTW.BlinkKeybindName',
+		hint: 'NTW.BlinkKeybindHint',
+		editable: [],
+		restricted: true,
+	});
+	game.keybindings.register(MODULE_ID, KEYS.NO_ROTATION, {
+		name: 'NTW.DisableRotationKeybindName',
+		hint: 'NTW.DisableRotationKeybindHint',
+		editable: [],
+		restricted: false,
+	});
+	game.keybindings.register(MODULE_ID, KEYS.TOGGLE_FOLLOW, {
+		name: 'NTW.CenterViewportOnMovementKeybindName',
+		editable: [],
+		onDown: () => {
+			setSetting(SETTINGS.FOLLOW, !getSetting(SETTINGS.FOLLOW));
+			return true;
+		},
+	});
+}
 
-	get blinkKey() {
-		return game.keybindings.get(Constants.MODULE_ID, Settings.BLINK_KEYBIND)[0]
-			?.key;
-	}
-
-	get disableRotationKey() {
-		return game.keybindings.get(
-			Constants.MODULE_ID,
-			Settings.DISABLE_ROTATION_KEYBIND,
-		)[0]?.key;
-	}
-
-	get centerViewportOnMovement() {
-		return game.settings.get(
-			Constants.MODULE_ID,
-			Settings.CENTER_VIEWPORT_ON_MOVEMENT,
-		);
-	}
-
-	get movementSwitch() {
-		return game.settings.get(
-			Constants.MODULE_ID,
-			Settings.TOKEN_ANIMATION_SWITCH,
-		);
-	}
-
-	get excludedScene() {
-		const sceneString = game.settings.get(
-			Constants.MODULE_ID,
-			Settings.EXCLUDED_SCENES,
-		);
-		const uuid = game.canvas?.scene?.uuid;
-		if (!uuid || !sceneString?.trim().length) return false;
-		return sceneString
-			.split(';')
-			.map((s) => s.trim())
-			.filter(Boolean)
-			.some((s) => (s.startsWith('Scene.') ? s : `Scene.${s}`) === uuid);
-	}
-
-	get outOfBounds() {
-		return game.settings.get(
-			Constants.MODULE_ID,
-			Settings.DEFAULT_OUT_OF_BOUNDS_BEHAVIOUR,
-		);
-	}
-
-	get debug() {
-		return game.settings.get(Constants.MODULE_ID, Settings.DEBUG);
-	}
+/**
+ * Is a key bound to this action held down? A modifier can be the bound key itself. The Command key (Meta) counts as
+ * its own modifier here, while Foundry lists it under Control.
+ */
+export function isActionHeld(action) {
+	const bindings = game.keybindings.get(MODULE_ID, action);
+	if (!bindings?.length) return false;
+	const { MODIFIER_CODES } = foundry.helpers.interaction.KeyboardManager;
+	const isControl = (code) => code.startsWith('Control');
+	const codes = {
+		Alt: MODIFIER_CODES.Alt,
+		Control: MODIFIER_CODES.Control.filter(isControl),
+		Meta: MODIFIER_CODES.Control.filter((code) => !isControl(code)),
+		Shift: MODIFIER_CODES.Shift,
+	};
+	const isDown = (code) => game.keyboard.downKeys.has(code);
+	const isModifierDown = (name) => !!codes[name]?.some(isDown);
+	return bindings.some(({ key, modifiers = [] }) => {
+		if (!modifiers.every(isModifierDown)) return false;
+		if (isDown(key)) return true;
+		// A modifier bound as the key: its left and right keys are the same key.
+		const name = Object.keys(codes).find((n) => n === key || codes[n].includes(key));
+		return !!name && isModifierDown(name);
+	});
 }

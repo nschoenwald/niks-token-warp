@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.4.0] - 2026-12-23
+
+### Added
+- **Leave token movement alone:** a checkbox in each scene's settings (Misc tab) replaces the Excluded Scenes list. Scenes on your list are ticked for you when a GM logs in.
+
+### Changed
+- **Walls block** now takes elevation, levels and wall heights into account: moving through a floor warps the token, flying over a low wall doesn't. It also works for macros that move tokens through walls while Unconstrained Movement is off.
+- **Tokens outside the scene area** are animated like any other token.
+- **Undo** takes back a whole group move at once, also when some of its tokens were warped or stopped at the edge.
+- **Foundry 14.371** is now the minimum version.
+
+### Fixed
+- **Keep tokens inside the scene:**
+  - A token stopped at the edge keeps its route around walls, turns in its direction and no longer gets stuck on a wall when the GM moves it with Unconstrained Movement.
+  - With "No movement animations", all tokens of a group stay inside, not only the first one.
+  - A token warped through a wall no longer lands outside.
+  - Pressing an arrow key at the edge no longer fills the undo history with empty moves.
+- **Follow moving tokens** no longer stops after the first step when you hold an arrow key.
+- **Blink** no longer stops at a wall that the dragged path went around.
+- **Macros and other modules:** moving several things in one batch no longer fails, and macros get the correct result when a token was warped or stopped at the edge.
+
 ## [14.3.1] - 2026-11-30
 
 ### Changed
